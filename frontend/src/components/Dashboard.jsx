@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 import { useEffect, useState } from "react";
 import {
     ResponsiveContainer,
@@ -79,7 +80,7 @@ function Dashboard() {
             }
 
             const response = await fetch(
-                "http://localhost:5000/transactions",
+                `${API_URL}/transactions`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
@@ -115,7 +116,7 @@ function Dashboard() {
             }
 
             const response = await fetch(
-                "http://localhost:5000/budgets",
+                `${API_URL}/budgets`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
@@ -180,8 +181,8 @@ function Dashboard() {
 
         try {
             const url = editingId
-                ? `http://localhost:5000/transactions/${editingId}`
-                : "http://localhost:5000/transactions";
+                ? `${API_URL}/transactions/${editingId}`
+                : `${API_URL}/transactions`;
 
             const method = editingId ? "PUT" : "POST";
 
@@ -275,7 +276,7 @@ function Dashboard() {
 
         try {
             const response = await fetch(
-                `http://localhost:5000/transactions/${id}`,
+                `${API_URL}/transactions/${id}`,
                 {
                     method: "DELETE",
                     headers: {
@@ -331,8 +332,8 @@ function Dashboard() {
 
         try {
             const url = editingBudgetId
-                ? `http://localhost:5000/budgets/${editingBudgetId}`
-                : "http://localhost:5000/budgets";
+                ? `${API_URL}/budgets/${editingBudgetId}`
+                : `${API_URL}/budgets`;
 
             const method = editingBudgetId ? "PUT" : "POST";
 
@@ -416,7 +417,7 @@ function Dashboard() {
 
         try {
             const response = await fetch(
-                `http://localhost:5000/budgets/${id}`,
+                `${API_URL}/budgets/${id}`,
                 {
                     method: "DELETE",
                     headers: {
