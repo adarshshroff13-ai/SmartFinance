@@ -2,3 +2,7 @@
 .env
 dist/
 build/
+
+# PostgreSQL backups
+*.dump
+
